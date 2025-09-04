@@ -11,13 +11,26 @@ public class Tarefa {
     private LocalDateTime dataAgora;
 
     // Construtores
-    public Tarefa(String titulo, String descricao) {
-        this.titulo = titulo;
-        this.descricao = descricao;
-        this.completa = false;
-        this.dataAgora = LocalDateTime.now();
+
+    public Tarefa(){
+    this.completa = false;
+    this.dataAgora = LocalDateTime.now();
     }
-    
+
+    public Tarefa(String titulo){
+    this();
+    this.titulo = titulo;
+    }
+
+    public Tarefa (String titulo, String descricao){
+        this(titulo);
+        this.descricao = descricao;
+    }
+
+    public Tarefa (int id, String titulo, String descricao){
+        this(titulo,descricao);
+        this.id = id;
+    }
     
     
     // getters e setters
@@ -60,4 +73,5 @@ public class Tarefa {
     public void setDataAgora(LocalDateTime dataAgora) {
         this.dataAgora = dataAgora;
     }
+
 }
